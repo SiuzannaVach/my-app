@@ -1,6 +1,6 @@
-import { useCounter } from "./useCounter";
-
-function App() {
+//import { useCounter } from "./useCounter";
+import UncontrolledForm from "./UncontrolledForms/UncontrolledForm";
+/*function App() {
   const { value, increment, decrement } = useCounter();
   return (
     <div classNmae="App">
@@ -10,5 +10,13 @@ function App() {
       <button onClick={decrement}>decrement</button>
     </div>
   );
+}*/
+function App() {
+  return (
+    <div className="App">
+      <UncontrolledForm />
+    </div>
+  );
 }
+
 export default App;
