@@ -3,12 +3,12 @@ import "./App.css";
 //import UnmountComponent from "./UnmountComponent";
 
 function App2() {
-  const inputRef = useRef();
+  //const inputRef = useRef();
 
-  const handleFocus = () => {
+ /* const handleFocus = () => {
     inputRef.current.focus();
     console.log(inputRef.current.value);
-  };
+  };*/
 
   /* const reducer = (state, action) => {
     if (action.type === "increment") {
@@ -47,11 +47,11 @@ function App2() {
   return (
     <div className="'App2">
       <header className="App-header">
-        <input ref={inputRef} />
+        {/*<input ref={inputRef} />
         <p>text</p>
         <button onClick={handleFocus}>Focus me</button>
 
-        {/* <button onClick={() => handleClick({ type: "increment" })}>Add</button>
+        <button onClick={() => handleClick({ type: "increment" })}>Add</button>
         <button onClick={() => handleClick({ type: "decrement" })}>
           Minus
         </button>
@@ -61,7 +61,7 @@ function App2() {
         </button> */}
       </header>
     </div>
-  );
+  )
 }
 
 export default App2;
