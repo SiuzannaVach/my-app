@@ -1,5 +1,6 @@
 //import { useCounter } from "./useCounter";
-import UncontrolledForm from "./UncontrolledForms/UncontrolledForm";
+import ControletForms from "./ControlledForms/ControletForms";
+//import UncontrolledForm from "./UncontrolledForms/UncontrolledForm";
 /*function App() {
   const { value, increment, decrement } = useCounter();
   return (
@@ -14,7 +15,8 @@ import UncontrolledForm from "./UncontrolledForms/UncontrolledForm";
 function App() {
   return (
     <div className="App">
-      <UncontrolledForm />
+      {/*<UncontrolledForm />*/}
+      <ControletForms />
     </div>
   );
 }
