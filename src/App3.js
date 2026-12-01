@@ -2,6 +2,7 @@
 import ControlledForms from "./ControlledForms/ControlledForms";
 import Formik from "./Forms/Formik";
 import HookForms from "./Forms/HookForms";
+import TodoComponent from "./TodoComponent";
 
 //import UncontrolledForm from "./UncontrolledForms/UncontrolledForm";
 /*function App() {
@@ -19,9 +20,10 @@ function App() {
   return (
     <div className="App">
       {/*<UncontrolledForm />
-      <ControlledForms />*/}
+      <ControlledForms />
       <Formik />
-      <HookForms />
+      <HookForms />*/}
+      <TodoComponent />
     </div>
   );
 }
