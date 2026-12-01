@@ -11,6 +11,7 @@ const TextImputs = ({ value, setValue }) => {
     const email = event.target.value;
     setValue((prevState) => ({ ...prevState, email }));
   };
+
   return (
     <>
       <div style={{ padding: "20px" }}>

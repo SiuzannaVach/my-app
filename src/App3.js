@@ -1,5 +1,7 @@
 //import { useCounter } from "./useCounter";
 import ControlledForms from "./ControlledForms/ControlledForms";
+import Formik from "./Forms/Formik";
+import HookForms from "./Forms/HookForms";
 
 //import UncontrolledForm from "./UncontrolledForms/UncontrolledForm";
 /*function App() {
@@ -16,8 +18,10 @@ import ControlledForms from "./ControlledForms/ControlledForms";
 function App() {
   return (
     <div className="App">
-      {/*<UncontrolledForm />*/}
-      <ControlledForms />
+      {/*<UncontrolledForm />
+      <ControlledForms />*/}
+      <Formik />
+      <HookForms />
     </div>
   );
 }
