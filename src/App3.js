@@ -22,8 +22,8 @@ function App() {
       {/*<UncontrolledForm />
       <ControlledForms />
       <Formik />
-      <HookForms />*/}
-      <TodoComponent />
+      <HookForms />
+      <TodoComponent />*/}
     </div>
   );
 }

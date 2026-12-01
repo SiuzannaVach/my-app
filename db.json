@@ -1,0 +1,6 @@
+{
+  "contacts": [
+    { "id": 1, "name": "Anna", "phone": "123-456" },
+    { "id": 2, "name": "Ivan", "phone": "789-012" }
+  ]
+}
