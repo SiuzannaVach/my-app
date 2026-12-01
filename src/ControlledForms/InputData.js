@@ -12,6 +12,9 @@ const InputData = ({ value }) => {
       <p>
         checkbox: <strong>{value.checkbox.toString()}</strong>
       </p>
+      <p>
+        Select: <strong>{value.select}</strong>
+      </p>
     </div>
   );
 };

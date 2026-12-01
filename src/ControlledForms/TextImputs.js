@@ -1,8 +1,11 @@
+import { debounce } from "lodash";
+
 const TextImputs = ({ value, setValue }) => {
-  const handleNameChange = (event) => {
+  const handleNameChange = debounce((event) => {
     const name = event.target.value;
+    console.log(name);
     setValue((prevState) => ({ ...prevState, name }));
-  };
+  }, 1000);
 
   const handleEmailChange = (event) => {
     const email = event.target.value;
@@ -16,7 +19,6 @@ const TextImputs = ({ value, setValue }) => {
         </label>
         <input
           onChange={handleNameChange}
-          value={value.name}
           type="text"
           name="firstName"
           id="firstName"
