@@ -1,25 +1,55 @@
 import "./App.css";
-import { ClipLoader } from "react-spinners";
-
+import { PacmanLoader } from "react-spinners";
 import { useState, useEffect } from "react";
-import { getContactsList } from "./api/api";
+import { useFetch } from "./hooks/useFetch";
+import axios from "axios";
+
+axios.defaults.baseURL = "http://localhost:3030/";
 
 function App4() {
-  const [contacts, setContacts] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const { data: contacts, isLoading, error } = useFetch("contacts");
 
-  const fetchData = async () => {
-    setIsLoading(true);
-    const data = await getContactsList();
-    setIsLoading(false);
-    setContacts(data);
-  };
+  const [data, setData] = useState([]);
+  const [isPostLoading, setisPostLoading] = useState(false);
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    setData(contacts);
+  }, [contacts]);
 
-  console.log(contacts);
+  const addContact = async () => {
+    setisPostLoading(true);
+    const payload = { name: "Ivan", phone: "789-012" };
+
+    const response = await axios.post("contacts", payload);
+    setisPostLoading(false);
+
+    setData((prev) => [...prev, response.data]);
+  };
+
+  if (error) {
+    return <div>something went wrong {error}</div>;
+  }
+  const deleteContact = async (id) => {
+    await axios.delete(`contacts/${id}`);
+    setData((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const editContact = async (id) => {
+    const payload = {
+      name: "Kostya",
+      lastName: "Skywalker",
+      about: " Lorem ipsum dolor sit amet,consectetur adip",
+    };
+    const response = await axios.put(`contacts/${id}`);
+    setData((prev) =>
+      prev.map((item) => {
+        if (item.id === id) {
+          return response.data;
+        }
+        return item;
+      }),
+    );
+  };
 
   return (
     <div className="App">
@@ -29,15 +59,23 @@ function App4() {
       <main>
         <ul>
           {isLoading ? (
-            <ClipLoader color="#36d7b7" size={40} />
+            <PacmanLoader color="#ff9900" size={25} />
           ) : (
-            contacts?.map((contact) => (
-              <li key={contact.id}>
-                {contact.name} ({contact.phone})
+            data?.map((contact) => (
+              <li key={contact.id} style={{ display: "flex", gap: "10px" }}>
+                <p>
+                  {contact.name} ({contact.phone})
+                </p>
+                <button onClick={() => deleteContact(contact.id)}>
+                  Delete
+                </button>
               </li>
             ))
           )}
         </ul>
+        <button disabled={isPostLoading} onClick={addContact}>
+          {isPostLoading ? "loading..." : "Add"}
+        </button>
       </main>
     </div>
   );
