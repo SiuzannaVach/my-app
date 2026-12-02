@@ -14,17 +14,15 @@ export const useFetch = (url) => {
       setData(response.data);
     } catch (error) {
       console.warn("something went wrong", error);
-      setError(error.massege);
+      setError(error.message);
     } finally {
       setIsLoading(false);
     }
-
-    setIsLoading(false);
   };
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [url]);
 
   return { data, isLoading, error };
 };

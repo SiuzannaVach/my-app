@@ -26,9 +26,6 @@ function App4() {
     setData((prev) => [...prev, response.data]);
   };
 
-  if (error) {
-    return <div>something went wrong {error}</div>;
-  }
   const deleteContact = async (id) => {
     await axios.delete(`contacts/${id}`);
     setData((prev) => prev.filter((item) => item.id !== id));
@@ -38,9 +35,11 @@ function App4() {
     const payload = {
       name: "Kostya",
       lastName: "Skywalker",
-      about: " Lorem ipsum dolor sit amet,consectetur adip",
+      phone: "555-777",
+      about: "Lorem ipsum dolor sit amet, consectetur adip",
     };
-    const response = await axios.put(`contacts/${id}`);
+
+    const response = await axios.put(`contacts/${id}`, payload);
     setData((prev) =>
       prev.map((item) => {
         if (item.id === id) {
@@ -50,6 +49,10 @@ function App4() {
       }),
     );
   };
+
+  if (error) {
+    return <div>something went wrong {error}</div>;
+  }
 
   return (
     <div className="App">
@@ -69,6 +72,7 @@ function App4() {
                 <button onClick={() => deleteContact(contact.id)}>
                   Delete
                 </button>
+                <button onClick={() => editContact(contact.id)}>Edit</button>
               </li>
             ))
           )}
