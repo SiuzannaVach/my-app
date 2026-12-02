@@ -1,14 +1,38 @@
 {
   "contacts": [
     {
+      "name": "Ivan",
+      "phone": "789-012",
+      "id": "H3Cxu3OxuUA"
+    },
+    {
+      "name": "Kostya",
+      "lastName": "Skywalker",
+      "phone": "555-777",
+      "about": "Lorem ipsum dolor sit amet, consectetur adip",
+      "id": "nmH0nACQ69g"
+    },
+    {
+      "name": "Ivan",
+      "phone": "789-012",
+      "id": "5gvj8PxA_Xo"
+    }
+  ],
+  "todos": [
+    {
       "id": "1",
-      "name": "Anna",
-      "phone": "123-456"
+      "title": "todo 1",
+      "description": "Lorem ipsum dolor sit amet, consectetur adip",
+      "checked": false,
+      "creationDate": "02.12.2026"
     },
     {
       "id": "2",
-      "name": "Ivan",
-      "phone": "789-012"
+      "title": "todo 2",
+      "description": "Сделать домашку по Лекции 9",
+      "checked": true,
+      "creationDate": "02.12.2026"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
