@@ -36,3 +36,34 @@
     transform: rotate(360deg);
   }
 }
+
+body {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #f3e8ff 100%);
+  min-height: 100vh;
+}
+
+.glass-card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid #f4a2b8;
+  border-top: 5px solid #e8799a; /* Яркий пудрово-розовый акцент сверху */
+  border-radius: 20px;
+  box-shadow: 0 14px 35px rgba(219, 112, 147, 0.22);
+}
+
+/* Нежно-розовая плашка для активной ссылки в меню */
+header a.active {
+  color: #f4a2b8;
+  background-color: rgba(244, 162, 184, 0.16);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+header a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}

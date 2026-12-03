@@ -16,3 +16,28 @@ export const getSingleContact = async (id) => {
   const contact = await axios.get(`contacts/${id}`);
   return contact.data;
 };
+
+export const getTodos = async () => {
+  const res = await axios.get("todos");
+  return res.data;
+};
+
+export const addTodo = async (newTodo) => {
+  const res = await axios.post("todos", newTodo);
+  return res.data;
+};
+
+export const getSingleTodo = async (id) => {
+  const res = await axios.get(`todos/${id}`);
+  return res.data;
+};
+
+export const updateTodo = async ({ id, title }) => {
+  const res = await axios.put(`todos/${id}`, { title });
+  return res.data;
+};
+
+export const deleteTodo = async (id) => {
+  const res = await axios.delete(`todos/${id}`);
+  return res.data;
+};

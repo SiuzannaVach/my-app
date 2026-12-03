@@ -5,12 +5,10 @@
       "name": "Harry",
       "lastName": "Potter",
       "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    {
-      "id": "2",
-      "name": "Sasha",
-      "lastName": "Ivanov",
-      "about": "Frontend developer from Barcelona."
     }
+  ],
+  "todos": [
+    { "id": "1", "title": "Вивчити React Router" },
+    { "id": "2", "title": "Зробити домашнє завдання" }
   ]
 }
