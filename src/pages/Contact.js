@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getContactsList } from "../api/api";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Contact = () => {
   const { data, isFetching } = useQuery({
@@ -17,7 +18,12 @@ const Contact = () => {
       ) : (
         <ul>
           {data?.map((contact) => (
-            <li key={contact.id}>{`${contact.name} ${contact.lastName}`}</li>
+            <Fragment key={contact.id}>
+              <li key={contact.id}>{`${contact.name} ${contact.lastName}`}</li>
+              <Link style={{ color: "blue" }} to={`contacts/${contact.id}`}>
+                Whatch about this contact
+              </Link>
+            </Fragment>
           ))}
         </ul>
       )}
