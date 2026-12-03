@@ -1,16 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
-import App3 from "./App3";
-import App4 from "./App4";
-import TodoCrudApp from "./todo-crud/TodoCrudApp";
-//import Hook from "./Hook";
-//import HomeworkHooks from "./HomeworkHooks";
+import App5 from "./App5";
+
+const queryClient = new QueryClient();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <App4 />
-    <TodoCrudApp />
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <App5 />
+      </BrowserRouter>
+    </QueryClientProvider>
   </React.StrictMode>,
 );
