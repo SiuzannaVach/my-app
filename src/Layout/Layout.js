@@ -1,13 +1,21 @@
-import { Link, Outlet } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import styles from "../App5.module.css";
+
+const getActiveLink = ({ isActive }) => (isActive ? "active-link" : "");
 
 const Layout = () => {
   return (
     <>
       <header className={styles.header}>
-        <Link to="/">Home</Link>
-        <Link to="/contact">Contact</Link>
-        <Link to="/about">About</Link>
+        <NavLink to="/" className={getActiveLink}>
+          Home
+        </NavLink>
+        <NavLink to="/contact" className={getActiveLink}>
+          Contact
+        </NavLink>
+        <NavLink to="/about" className={getActiveLink}>
+          About
+        </NavLink>
       </header>
       <main>
         <Outlet />
@@ -16,4 +24,5 @@ const Layout = () => {
     </>
   );
 };
+
 export default Layout;
