@@ -1,5 +1,12 @@
 {
-  "contacts": [],
+  "contacts": [
+    {
+      "name": "amancbd",
+      "lastName": "ccec",
+      "about": "New contact",
+      "id": "GoIbEwqKAlw"
+    }
+  ],
   "todos": [
     {
       "id": "1",
