@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import "../App.css";
 import { getAuthStatus, setAuthStatus } from "../api/api";
+import { AuthContext } from "../context/AuthContext";
 import TodoLayout from "./TodoLayout";
 import PrivateRoute from "./PrivateRoute";
 
@@ -40,41 +41,35 @@ const TodoCrudApp = () => {
   }
 
   return (
-    <Suspense
-      fallback={
-        <p style={{ textAlign: "center", marginTop: "40px" }}>
-          Завантаження сторінки...
-        </p>
-      }
-    >
-      <Routes>
-        <Route
-          path="/"
-          element={<TodoLayout isAuthenticated={isAuthenticated} />}
-        >
-          <Route index element={<HomeTodo />} />
-          <Route
-            path="login"
-            element={
-              <LoginPage
-                isAuthenticated={isAuthenticated}
-                onToggleAuth={handleToggleAuth}
-              />
-            }
-          />
+    <AuthContext.Provider value={{ isAuthenticated, handleToggleAuth }}>
+      <Suspense
+        fallback={
+          <p style={{ textAlign: "center", marginTop: "40px" }}>
+            Завантаження сторінки...
+          </p>
+        }
+      >
+        <Routes>
+          <Route path="/" element={<TodoLayout />}>
+            <Route index element={<HomeTodo />} />
+            <Route path="login" element={<LoginPage />} />
 
-          <Route element={<PrivateRoute isAuthenticated={isAuthenticated} />}>
-            <Route path="todo-list" element={<TodoListPage />} />
-            <Route path="todo-list/:id" element={<EditTodoPage />} />
-            <Route path="about" element={<AboutTodo />} />
+            <Route element={<PrivateRoute />}>
+              <Route path="todo-list" element={<TodoListPage />} />
+              <Route path="todo-list/:id" element={<EditTodoPage />} />
+              <Route path="about" element={<AboutTodo />} />
+            </Route>
+
+            <Route path="error-page" element={<ErrorPage />} />
+            <Route path="not-found-page" element={<NotFoundTodoPage />} />
+            <Route
+              path="*"
+              element={<Navigate to="/not-found-page" replace />}
+            />
           </Route>
-
-          <Route path="error-page" element={<ErrorPage />} />
-          <Route path="not-found-page" element={<NotFoundTodoPage />} />
-          <Route path="*" element={<Navigate to="/not-found-page" replace />} />
-        </Route>
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+    </AuthContext.Provider>
   );
 };
 

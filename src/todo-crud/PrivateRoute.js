@@ -1,6 +1,9 @@
+import { useContext } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
-const PrivateRoute = ({ isAuthenticated }) => {
+const PrivateRoute = () => {
+  const { isAuthenticated } = useContext(AuthContext);
   const location = useLocation();
 
   if (!isAuthenticated) {

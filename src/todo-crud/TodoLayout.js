@@ -1,7 +1,11 @@
+import { useContext } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import styles from "../App5.module.css";
+import { AuthContext } from "../context/AuthContext";
 
-const TodoLayout = ({ isAuthenticated }) => {
+const TodoLayout = () => {
+  const { isAuthenticated } = useContext(AuthContext);
+
   return (
     <>
       <header className={styles.header}>

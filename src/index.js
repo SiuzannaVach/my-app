@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
-import App5 from "./App5";
+import TodoCrudApp from "./todo-crud/TodoCrudApp";
 import { store } from "./store/store";
 import { Provider } from "react-redux";
 
@@ -15,7 +15,7 @@ root.render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <App5 />
+          <TodoCrudApp />
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>

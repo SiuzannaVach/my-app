@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
 const inputStyle = {
   display: "block",
@@ -13,7 +14,8 @@ const inputStyle = {
   boxSizing: "border-box",
 };
 
-const LoginPage = ({ isAuthenticated, onToggleAuth }) => {
+const LoginPage = () => {
+  const { isAuthenticated, handleToggleAuth } = useContext(AuthContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -31,7 +33,7 @@ const LoginPage = ({ isAuthenticated, onToggleAuth }) => {
     }
 
     setError("");
-    onToggleAuth(true);
+    handleToggleAuth(true);
     navigate(fromPage, { replace: true });
   };
 
@@ -40,7 +42,7 @@ const LoginPage = ({ isAuthenticated, onToggleAuth }) => {
       <div>
         <h1>Ви авторизовані</h1>
         <p>Тепер вам доступні розділи «Туду Ліст» та «Про застосунок».</p>
-        <button className="btn" onClick={() => onToggleAuth(false)}>
+        <button className="btn" onClick={() => handleToggleAuth(false)}>
           Вийти з акаунту
         </button>
       </div>
