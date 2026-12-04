@@ -41,3 +41,13 @@ export const deleteTodo = async (id) => {
   const res = await axios.delete(`todos/${id}`);
   return res.data;
 };
+
+export const getAuthStatus = async () => {
+  const res = await axios.get("auth");
+  return res.data;
+};
+
+export const setAuthStatus = async (isAuthenticated) => {
+  const res = await axios.put("auth", { isAuthenticated });
+  return res.data;
+};

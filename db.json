@@ -8,7 +8,17 @@
     }
   ],
   "todos": [
-    { "id": "1", "title": "Вивчити React Router" },
-    { "id": "2", "title": "Зробити домашнє завдання" }
-  ]
+    {
+      "id": "1",
+      "title": "Вивчити React Router"
+    },
+    {
+      "id": "2",
+      "title": "Зробити домашнє завдання"
+    }
+  ],
+  "auth": {
+    "isAuthenticated": true
+  },
+  "$schema": "./node_modules/json-server/schema.json"
 }
