@@ -1,7 +1,11 @@
+import { useContext } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import styles from "../App5.module.css";
+import { AuthContext } from "../context/AuthContext";
 
-const Layout = ({ isAuthenticated, onLogout }) => {
+const Layout = () => {
+  const { isAuthenticated, handleLogout } = useContext(AuthContext);
+
   return (
     <>
       <header className={styles.header}>
@@ -11,7 +15,7 @@ const Layout = ({ isAuthenticated, onLogout }) => {
             <NavLink to="/contact">Contact</NavLink>
             <NavLink to="/about">About</NavLink>
             <button
-              onClick={onLogout}
+              onClick={handleLogout}
               style={{
                 background: "transparent",
                 border: "none",

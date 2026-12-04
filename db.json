@@ -1,10 +1,10 @@
 {
   "contacts": [
     {
-      "name": "amancbd",
-      "lastName": "ccec",
-      "about": "New contact",
-      "id": "GoIbEwqKAlw"
+      "id": "1",
+      "name": "Harry",
+      "lastName": "Potter",
+      "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     }
   ],
   "todos": [
@@ -22,6 +22,5 @@
       "id": "1",
       "isAuthenticated": false
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

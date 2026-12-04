@@ -4,13 +4,14 @@ import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
 import App5 from "./App5";
-import { AuthContext } from "./context/AuthContext";
+import { store } from "./store/store";
+import { Provider } from "react-redux";
 
 const queryClient = new QueryClient();
-const contextValue = "Hello Worl!";
 const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
-  <AuthContext.Provider value={contextValue}>
+  <Provider store={store}>
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
@@ -18,5 +19,5 @@ root.render(
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>
-  </AuthContext.Provider>,
+  </Provider>,
 );

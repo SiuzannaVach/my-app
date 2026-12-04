@@ -5,9 +5,9 @@ import Home from "./pages/Home";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import SinglContact from "./pages/singleContact/SingleContact";
-
 import Login from "./pages/Login";
 import PrivateRoutes from "./pages/PrivateRoutes";
+import { AuthContext } from "./context/AuthContext";
 
 const App5 = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -22,25 +22,33 @@ const App5 = () => {
   };
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <Layout isAuthenticated={isAuthenticated} onLogout={handleLogout} />
-        }
-      >
-        <Route index element={<Home />} />
-        <Route path="login" element={<Login onLogin={handleLogin} />} />
+    <AuthContext.Provider
+      value={{ isAuthenticated, handleLogin, handleLogout }}
+    >
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route
+            path="login"
+            element={
+              isAuthenticated ? (
+                <Navigate to="/contact" replace />
+              ) : (
+                <Login onLogin={handleLogin} />
+              )
+            }
+          />
 
-        <Route element={<PrivateRoutes isAuthenticated={isAuthenticated} />}>
-          <Route path="contact" element={<Contact />} />
-          <Route path="contacts/:id" element={<SinglContact />} />
-          <Route path="about" element={<About />} />
+          <Route element={<PrivateRoutes />}>
+            <Route path="contact" element={<Contact />} />
+            <Route path="contacts/:id" element={<SinglContact />} />
+            <Route path="about" element={<About />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
-
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </AuthContext.Provider>
   );
 };
 

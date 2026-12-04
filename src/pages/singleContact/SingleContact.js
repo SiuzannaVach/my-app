@@ -39,7 +39,10 @@ const SinglContact = () => {
     <p style={{ textAlign: "center", marginTop: "40px" }}>Loading...</p>
   ) : (
     <div style={cardStyle}>
-      <h2 style={{ marginTop: 0, marginBottom: "16px" }}>Contact Details</h2>
+      <h2 style={{ marginTop: 0, marginBottom: "16px", textAlign: "center" }}>
+        Information about {data?.name} {data?.lastName}
+      </h2>
+
       <p>
         <strong>Name:</strong> {data?.name}
       </p>
