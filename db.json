@@ -1,12 +1,5 @@
 {
-  "contacts": [
-    {
-      "id": "1",
-      "name": "Harry",
-      "lastName": "Potter",
-      "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    }
-  ],
+  "contacts": [],
   "todos": [
     {
       "id": "1",
@@ -22,5 +15,6 @@
       "id": "1",
       "isAuthenticated": false
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

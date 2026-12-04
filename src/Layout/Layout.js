@@ -1,26 +1,37 @@
 import { NavLink, Outlet } from "react-router-dom";
 import styles from "../App5.module.css";
 
-const getActiveLink = ({ isActive }) => (isActive ? "active-link" : "");
-
-const Layout = () => {
+const Layout = ({ isAuthenticated, onLogout }) => {
   return (
     <>
       <header className={styles.header}>
-        <NavLink to="/" className={getActiveLink}>
-          Home
-        </NavLink>
-        <NavLink to="/contact" className={getActiveLink}>
-          Contact
-        </NavLink>
-        <NavLink to="/about" className={getActiveLink}>
-          About
-        </NavLink>
+        <NavLink to="/">Home</NavLink>
+        {isAuthenticated ? (
+          <>
+            <NavLink to="/contact">Contact</NavLink>
+            <NavLink to="/about">About</NavLink>
+            <button
+              onClick={onLogout}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "white",
+                fontSize: "16px",
+                cursor: "pointer",
+              }}
+            >
+              Log Out
+            </button>
+          </>
+        ) : (
+          <NavLink to="/login">Login</NavLink>
+        )}
       </header>
+
       <main>
         <Outlet />
       </main>
-      <footer className={styles.footer}>All rights...2026</footer>
+      <footer className={styles.footer}>All rights reserved 2026</footer>
     </>
   );
 };

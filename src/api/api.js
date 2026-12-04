@@ -51,3 +51,7 @@ export const setAuthStatus = async (isAuthenticated) => {
   const res = await axios.put("auth", { isAuthenticated });
   return res.data;
 };
+export const deleteContact = async (id) => {
+  const res = await axios.delete(`contacts/${id}`);
+  return res.data;
+};
