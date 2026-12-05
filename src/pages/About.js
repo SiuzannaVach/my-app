@@ -1,7 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { Button } from "antd";
-import { increment, decrement, incrementByAmount } from "../redux/counterSlice";
+import {
+  increment,
+  decrement,
+  incrementByAmount,
+} from "../redux/counter/counterSlice";
 
 const backBtnStyle = {
   marginTop: "24px",

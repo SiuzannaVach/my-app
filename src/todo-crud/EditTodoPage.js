@@ -1,59 +1,80 @@
-import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getSingleTodo, updateTodo } from "../api/api";
-
-const saveLinkStyle = {
-  display: "inline-block",
-  marginLeft: "10px",
-  padding: "8px 16px",
-  backgroundColor: "#2c2c32",
-  color: "white",
-  textDecoration: "none",
-  borderRadius: "4px",
-};
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
+import { fetchTodos, updateTodo } from "../store/todosSlice";
 
 const EditTodoPage = () => {
   const { id } = useParams();
-  const [title, setTitle] = useState("");
-  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const { data: todo, isFetching } = useQuery({
-    queryKey: ["singleTodo", id],
-    queryFn: () => getSingleTodo(id),
-  });
+  const { items: todos, status } = useSelector((state) => state.todos);
+  const currentTodo = todos.find((item) => String(item.id) === String(id));
+
+  const [title, setTitle] = useState("");
 
   useEffect(() => {
-    if (todo) {
-      setTitle(todo.title);
+    if (status === "idle") {
+      dispatch(fetchTodos());
     }
-  }, [todo]);
+  }, [status, dispatch]);
 
-  const updateMutation = useMutation({
-    mutationFn: updateTodo,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["todos"] });
-    },
-  });
+  useEffect(() => {
+    if (currentTodo) {
+      setTitle(currentTodo.title);
+    }
+  }, [currentTodo]);
 
-  const handleSave = () => {
+  const handleSave = async (e) => {
+    e.preventDefault();
     if (!title.trim()) return;
-    updateMutation.mutate({ id, title });
+    await dispatch(updateTodo({ id, title: title.trim() }));
+    navigate("/todo-list");
   };
 
-  if (isFetching) return <p>Завантаження...</p>;
+  if (!currentTodo && status === "loading") {
+    return <p style={{ textAlign: "center" }}>Загрузка...</p>;
+  }
 
   return (
     <div>
-      <h1>Редагувати завдання #{id}</h1>
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        style={{ padding: "8px", width: "260px" }}
-      />
-      <Link to="/todo-list" onClick={handleSave} style={saveLinkStyle}>
-        Зберегти
-      </Link>
+      <h1>Редактировать задачу</h1>
+      <form onSubmit={handleSave}>
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          style={{
+            display: "block",
+            width: "100%",
+            maxWidth: "400px",
+            padding: "10px 14px",
+            marginBottom: "16px",
+            borderRadius: "8px",
+            border: "1px solid #f4a2b8",
+            fontSize: "15px",
+          }}
+        />
+        <div style={{ display: "flex", gap: "12px" }}>
+          <button type="submit" className="btn" style={{ marginTop: 0 }}>
+            Сохранить
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/todo-list")}
+            style={{
+              padding: "10px 18px",
+              backgroundColor: "#2c2c32",
+              color: "white",
+              border: "none",
+              borderRadius: "6px",
+              cursor: "pointer",
+            }}
+          >
+            ← Назад
+          </button>
+        </div>
+      </form>
     </div>
   );
 };

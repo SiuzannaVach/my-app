@@ -15,8 +15,7 @@ root.render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          {/* <TodoCrudApp /> */}
-          <App5 />
+          <TodoCrudApp />
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>

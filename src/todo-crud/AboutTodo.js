@@ -1,11 +1,11 @@
 const AboutTodo = () => {
   return (
     <div>
-      <h1>Про застосунок</h1>
-      <p>Цей застосунок створено для керування щоденними завданнями (CRUD).</p>
+      <h1>О приложении</h1>
+      <p>Это приложение создано для управления ежедневными задачами (CRUD).</p>
       <p>
-        <strong>Технології:</strong> React, React Router DOM, React Query,
-        Axios.
+        <strong>Технологии:</strong> React, React Router DOM, Redux Toolkit
+        (createAsyncThunk), Context API, Axios.
       </p>
       <p>
         <strong>Автор:</strong> Сюзанна — Frontend Developer.
