@@ -6,7 +6,7 @@ import "./index.css";
 import TodoCrudApp from "./todo-crud/TodoCrudApp";
 import { store } from "./store/store";
 import { Provider } from "react-redux";
-
+import App5 from "./App5";
 const queryClient = new QueryClient();
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -15,7 +15,8 @@ root.render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <TodoCrudApp />
+          {/* <TodoCrudApp /> */}
+          <App5 />
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>

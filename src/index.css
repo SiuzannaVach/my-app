@@ -23,3 +23,9 @@ input:focus-visible {
   border: 1px solid #2c2c32 !important;
   box-shadow: 0 0 10px rgba(44, 44, 50, 0.5) !important;
 }
+.ant-btn:hover,
+.ant-btn:focus {
+  color: #2c2c32 !important;
+  border-color: #2c2c32 !important;
+  box-shadow: 0 0 8px rgba(44, 44, 50, 0.3) !important;
+}
