@@ -1,6 +1,7 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
 import { Button } from "antd";
+import { increment, decrement, incrementByAmount } from "../redux/counterSlice";
 
 const backBtnStyle = {
   marginTop: "24px",
@@ -14,25 +15,26 @@ const backBtnStyle = {
 };
 
 const About = () => {
-  const [counter, setCounter] = useState(0);
+  const counterValue = useSelector((state) => state.counter.value);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleIncrement = () => {
-    setCounter((prevState) => prevState + 1);
+    dispatch(increment());
   };
 
   const handleDecrement = () => {
-    setCounter((prevState) => prevState - 1);
+    dispatch(decrement());
   };
 
   const handleIncrementByAmount = (amount) => {
-    setCounter((prevState) => prevState + amount);
+    dispatch(incrementByAmount(amount));
   };
 
   return (
     <div style={{ textAlign: "center" }}>
       <p style={{ fontSize: "24px", fontWeight: "700", color: "#2c2c32" }}>
-        {counter}
+        {counterValue}
       </p>
 
       <div style={{ display: "flex", justifyContent: "center", gap: "14px" }}>
